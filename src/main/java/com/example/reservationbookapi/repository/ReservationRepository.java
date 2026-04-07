@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface ReservationRepository  extends JpaRepository<ReservationEntity,Integer> {
-   // int countByUserIdAndReservationStatus(int userId, String reservationStatus);
+    int countByUserIdAndReservationStatus(int userId, String reservationStatus);
 
     List<ReservationEntity> findByReservationDateBefore(LocalDateTime twoHoursAgo);
 

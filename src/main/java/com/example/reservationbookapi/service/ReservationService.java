@@ -49,12 +49,12 @@ public class ReservationService {
 
 
 
-//    @Scheduled(fixedRate = 60000)
-//    public void deleteOldReservations() {
-//        LocalDateTime twoHoursAgo = LocalDateTime.now().minusHours(2);
-//        List<ReservationEntity> oldReservations = reservationRepository.findByReservationDateBefore(twoHoursAgo);
-//        reservationRepository.deleteAll(oldReservations);
-//    }
+    @Scheduled(fixedRate = 60000)
+    public void deleteOldReservations() {
+        LocalDateTime twoHoursAgo = LocalDateTime.now().minusHours(2);
+        List<ReservationEntity> oldReservations = reservationRepository.findByReservationDateBefore(twoHoursAgo);
+        reservationRepository.deleteAll(oldReservations);
+    }
     private BookEntity fetchBookIfExists(int bookId) {
         return bookRepository.findById(bookId).orElseThrow(() -> new BookNotFoundException("Book not found"));
     }
